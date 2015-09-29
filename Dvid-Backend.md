@@ -189,3 +189,28 @@ bdv.getViewer().setDisplayMode( DisplayMode.FUSED );
 
 bdv.getViewerFrame().setVisible( true );
 ```
+
+## SuperVoxelMultisetArray storage in DVID key value stores
+The [SuperVoxelMultisetArray](https://github.com/saalfeldlab/bigcat/blob/labels/src/main/java/bdv/labels/labelset/VolatileSuperVoxelMultisetArray.java) stores multiple Multisets by index and is generally used to represent blocks of Multisets. It holds private members:
+```java
+int[] data;
+LongMappedAccessData listData;
+ ```
+`listData`  holds a member `long[] data`. `listData.data` contains for each Multiset `i` within the `SuperVoxelMultisetArray` one integer  (4 bytes) at position specified by `data[i]`  that indicates the size  (`N`) of that Multiset, followed by `N` pairs of label (`long`, 8 bytes) and count (`int`, 4 bytes).
+
+For storage in DVID key-value stores, both the `data` array (first) with the indices and the `listData.data` array (second) holding the actual Multisets gets dumped into DVID at the according key in the specified order. For retrieving a `SuperVoxelMultisetArray` from a DVID store, proceed as follows:
+ 1. Send appropriate GET request to DVID server and store response in `byte[] bytes`.
+ 2. Generate `int[] data` of appropriate size (for blocked data, that's the number of elements within the block). This will be the `data` array holding the offsets within `listData.data` Write the first `4*data.length` bytes of `bytes` into `data`.
+ 3.  Create storeage of the appropiate size and write the remaining bytes in `bytes` into the associated `long[]` array (you can use ByteUtils to access single bytes within a `long[]` array):
+```java
+byte[] bytes = /* get bytes from DVID */
+data = new int[ /* appropriate size */ ];
+int offset = 4*data.length;
+/* write first offset bytes from bytes into data */
+int size = bytes.length - 4*data.length;
+listData = LongMappedAccessData.factory.createStorage( size );
+for ( int i = 0; i < size; ++i )
+	ByteUtils.putByte( bytes[ i + offset ], listData.data, i );
+VolatileSuperVoxelMultisetArray result = new VolatileSuperVoxelMultisetArray( data, listData, true );
+```
+A working example can be found at [DonwscalingVolatileSuperVoxelMultisetArrayLoaderDvid.tryLoadCached](https://github.com/saalfeldlab/bigcat/blob/2328cccab87170085ffccec59ed4af4481fd8f4d/src/main/java/bdv/labels/labelset/DownscalingVolatileSuperVoxelMultisetArrayLoaderDvid.java#L91-L118)
