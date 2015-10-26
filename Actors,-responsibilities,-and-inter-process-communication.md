@@ -58,15 +58,15 @@ Schema proposal:
 
 - merge
 ```json
-{'kind': 'merge',
- 'regions': [1, 2, 3]
+{"kind": "merge",
+ "regions": [1, 2, 3]
 }
 ```
 
 - exclude; note: only integer pairs are allowed.
 ```json
-{'kind': 'exclude',
- 'regions': [3, 4]
+{"kind": "exclude",
+ "regions": [3, 4]
 }
 ```
 
@@ -84,25 +84,25 @@ Proposed message schema:
 
 - suggested merges:
 ```json
-{'kind': 'pair-prediction',
- 'regions': [5, 6],
- 'pr(merge)': 0.25
+{"kind": "pair-prediction",
+ "regions": [5, 6],
+ "pr(merge)": 0.25
 }
 ```
 
 - suggested segmentation LUT:
 ```json
-{'kind': 'sp2region-LUT',
- 'LUT': '<LUT format TBD>',
+{"kind": "sp2region-LUT",
+ "LUT": "<LUT format TBD>",
 }
 ```
 
 - region hierarchy. We separate tree and heights because they have different types:
 ```json
-{'kind': 'hierarchy',
- 'tree': [[7, 5, 6],
+{"kind": "hierarchy",
+ "tree": [[7, 5, 6],
           [8, 1, 7]],
- 'heights': [0.50, 0.75]
+ "heights": [0.50, 0.75]
 }
 ```
 
