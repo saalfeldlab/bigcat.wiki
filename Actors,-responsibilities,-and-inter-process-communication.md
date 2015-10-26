@@ -114,3 +114,4 @@ Proposed message schema:
 
 - Do we want to use `Pr(merge)` or `Pr(boundary)` as our confidence values? I've always used `Pr(boundary)` but could be persuaded to switch.
 - Can the proposed messages encode everything that we want to express?
+- How do we want a LUT to be encoded?
