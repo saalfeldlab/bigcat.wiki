@@ -13,7 +13,7 @@ There are at least four kinds of actors in this problem:
 - **Clients**: These visualize the reference and solutions, and allow operations that create new groupings and exclusions.
 - **Hypothesis generators**: These are a bit like *stochastic solvers*. They generate candidate segmentations. (Do these have confidences associated with them?)
 
-Questions:
+## Questions:
 
 - The reference volume could be versioned. Should clients and solvers specify the reference once, or in each message? How do we ensure that they are talking about the same thing?
 - How do we ensure that we can transfer all prior information from solvers/clients to new versions of the reference volume?
@@ -40,7 +40,8 @@ In this section, we describe possible schemas for the interface between actors.
 
 Possible message types:
 
-- Request unique ID: solvers and clients need to define regions (superpixels or agglomerations of superpixels). To effectively communicate about these higher-order structures (e.g. nodes in an agglomeration tree), these need to be unused by other solvers/clients. One way to ensure this is by having the reference provide them.
+- Request unique ID: solvers and clients need to define regions (superpixels or agglomerations of superpixels). To effectively communicate about these higher-order structures (e.g. nodes in an agglomeration tree), these need to be unused by other solvers/clients. One way to ensure this is by having the reference provide them. These could be single or batched. (Indeed, it could be like a RAM model, where solvers/clients request part of the address space, similar to malloc, and can choose to release it e.g. if an experiment finishes.)
+- Another option is for superpixels to be sequential but higher-order regions to be hashes of their included superpixels. One downside to this is that sequential higher-order regions are useful for some implementations, including Gala. (But this could be fixed by a simple mapping internal to the solver.)
 
 ## clients -> solvers, hypothesis generators
 
@@ -53,6 +54,24 @@ Possible message types:
 
 ![superpixel-drag](https://github.com/saalfeldlab/bigcat/wiki/superpixel-drag.png)
 
+Schema proposal:
+
+- merge
+```json
+{'kind': 'merge',
+ 'regions': [1, 2, 3]
+}
+```
+
+- exclude; note: only integer pairs are allowed.
+```json
+{'kind': 'exclude',
+ 'regions': [3, 4]
+}
+```
+
+Optionally, both of the above could include a `'reference': <hash>` element to specify the reference volume being used.
+
 ## solvers -> clients
 
 Possible message types:
@@ -61,6 +80,37 @@ Possible message types:
 - suggested segmentation (superpixel -> region LUT)
 - region hierarchy (e.g. list of `(parent, height, child, child)` tuples)
 
+Proposed message schema:
+
+- suggested merges:
+```json
+{'kind': 'pair-prediction',
+ 'regions': [5, 6],
+ 'pr(merge)': 0.25
+}
+```
+
+- suggested segmentation LUT:
+```json
+{'kind': 'sp2region-LUT',
+ 'LUT': '<LUT format TBD>',
+}
+```
+
+- region hierarchy. We separate tree and heights because they have different types:
+```json
+{'kind': 'hierarchy',
+ 'tree': [[7, 5, 6],
+          [8, 1, 7]],
+ 'heights': [0.50, 0.75]
+}
+```
+
 ## hypothesis generators -> solvers
 
 - candidate segmentation (LUT)
+
+## Questions
+
+- Do we want to use `Pr(merge)` or `Pr(boundary)` as our confidence values? I've always used `Pr(boundary)` but could be persuaded to switch.
+- Can the proposed messages encode everything that we want to express?
