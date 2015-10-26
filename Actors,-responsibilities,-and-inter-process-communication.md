@@ -51,7 +51,7 @@ Possible message types:
 - separate superpixels (batch) (see figure; this might instead be encoded client-side as many 1 pair messages)
 - *split* a superpixel. This alters the reference and we might leave this to later iterations of the schema.
 
-**[figure placeholder]**
+![superpixel-drag](https://github.com/saalfeldlab/bigcat/wiki/superpixel-drag.png)
 
 ## solvers -> clients
 
