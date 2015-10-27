@@ -96,9 +96,10 @@ Proposed message schema:
 
 - suggested segmentation LUT:
 ```json
-{"type": "region-LUT",
+{"type": "region-lut",
  "data": {
-     "LUT": "<LUT format TBD>",
+     "superpixels" : [7, 5, 6],
+     "regions" : [8, 8, 9]
  }
 }
 ```
