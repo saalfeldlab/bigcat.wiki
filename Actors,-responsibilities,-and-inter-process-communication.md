@@ -8,7 +8,7 @@ If performance becomes an issue, JSON can be replaced quite simply by Protobuf.
 
 There are at least four kinds of actors in this problem:
 
-- **Reference volume**: This consists of the grayscale images and the initial segmentation (aka superpixel map). It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.
+- **Reference volume**: This consists of the grayscale images, the initial segmentation (aka superpixel map), and optionally the pixel-wise boundary probability map. It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.
 - **Solvers**: Using the reference volume and feature computations, they can *learn* a model given superpixel groupings (superpixels known to belong to the same segment) and exclusions (superpixels known to belong to different segments), and *predict* new superpixel *solutions*, which are segmentations and associated confidences.
 - **Clients**: These visualize the reference and solutions, and allow operations that create new groupings and exclusions.
 - **Hypothesis generators**: These are a bit like *stochastic solvers*. They generate candidate segmentations. (Do these have confidences associated with them?)
@@ -27,6 +27,7 @@ There are many data types required to segment a volume. Different actors will ne
 - region adjacency graph(s) (with or without confidences) (with or without features)
 - look-up tables (LUTs) (maps from superpixels to regions and vice versa)
 - region hierarchies (with or without confidences/branch heights)
+- paths
 
 # Messaging protocols
 
@@ -58,15 +59,15 @@ Schema proposal:
 
 - merge
 ```json
-{"kind": "merge",
- "regions": [1, 2, 3]
+{"type": "merge",
+ "data": {"regions": [1, 2, 3]}
 }
 ```
 
 - exclude; note: only integer pairs are allowed.
 ```json
-{"kind": "exclude",
- "regions": [3, 4]
+{"type": "separate",
+ "data": {"regions": [3, 4]}
 }
 ```
 
@@ -84,25 +85,40 @@ Proposed message schema:
 
 - suggested merges:
 ```json
-{"kind": "pair-prediction",
- "regions": [5, 6],
- "pr(merge)": 0.25
+{"type": "pair-prediction",
+ "data": {
+     "regions": [5, 6],
+     "pr(merge)": 0.25
+ }
 }
 ```
 
 - suggested segmentation LUT:
 ```json
-{"kind": "sp2region-LUT",
- "LUT": "<LUT format TBD>",
+{"type": "region-LUT",
+ "data": {
+     "LUT": "<LUT format TBD>",
+ }
 }
 ```
 
 - region hierarchy. We separate tree and heights because they have different types:
 ```json
-{"kind": "hierarchy",
- "tree": [[7, 5, 6],
-          [8, 1, 7]],
- "heights": [0.50, 0.75]
+{"type": "hierarchy",
+ "data": {
+     "tree": [[7, 5, 6],
+              [8, 1, 7]],
+     "heights": [0.50, 0.75]
+ }
+}
+```
+
+- paths, e.g. "Solver, find the most likely path from this synapse to a cell body":
+```json
+{"type": "path",
+ "data": {
+     "regions": [1, 2, 3]
+ }
 }
 ```
 
@@ -112,6 +128,7 @@ Proposed message schema:
 
 ## Questions
 
-- Do we want to use `Pr(merge)` or `Pr(boundary)` as our confidence values? I've always used `Pr(boundary)` but could be persuaded to switch.
+- Do we want to use `Pr(merge)` or `Pr(boundary)` as our confidence values? I've always used `Pr(boundary)` but could be persuaded to switch. `Pr(boundary)` has the advantage that shortest path approaches can use the values directly, whereas `Pr(merge)` values would need to be transformed.
 - Can the proposed messages encode everything that we want to express?
 - How do we want a LUT to be encoded?
+- In Python, JSON typically gets parsed into Python dicts, so keys being strings with parentheses (such as "pr(merge)") are fine. Will this cause problems in other languages?
