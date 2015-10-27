@@ -8,9 +8,9 @@ If performance becomes an issue, JSON can be replaced quite simply by Protobuf.
 
 There are at least four kinds of actors in this problem:
 
-- **Reference volume**: This consists of the grayscale images, the initial segmentation (aka superpixel map), and optionally the pixel-wise boundary probability map. It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.
-- **Solvers**: Using the reference volume and feature computations, they can *learn* a model given superpixel groupings (superpixels known to belong to the same segment) and exclusions (superpixels known to belong to different segments), and *predict* new superpixel *solutions*, which are segmentations and associated confidences.
-- **Clients**: These visualize the reference and solutions, and allow operations that create new groupings and exclusions.
+- **Reference volume**: This consists of the grayscale images, the initial segmentation, and optionally the pixel-wise boundary probability map. It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.
+- **Solvers**: Using the reference volume and feature computations, they can *learn* a model given region groupings (regions known to belong together) and separations (regions known to be separate), and *predict* new *solutions*, which are segmentations and associated confidences.
+- **Clients**: These visualize the reference and solutions, and allow operations that create new groupings and separations.
 - **Hypothesis generators**: These are a bit like *stochastic solvers*. They generate candidate segmentations. (Do these have confidences associated with them?)
 
 ## Questions:
@@ -23,7 +23,8 @@ There are at least four kinds of actors in this problem:
 There are many data types required to segment a volume. Different actors will need various of these, and need to keep them in sync.
 
 - grayscale data.
-- superpixel map.
+- pixel-level boundary predictions.
+- initial segmentation.
 - region adjacency graph(s) (with or without confidences) (with or without features)
 - look-up tables (LUTs) (maps from superpixels to regions and vice versa)
 - region hierarchies (with or without confidences/branch heights)
@@ -31,7 +32,7 @@ There are many data types required to segment a volume. Different actors will ne
 
 # Messaging protocols
 
-The actors need to exchange information. For example, a client can send groupings and exclusions to a solver, which can then retrain and resolve, and send back a solution (whole or partial) to the client.
+The actors need to exchange information. For example, a client can send groupings and separations to a solver, which can then retrain and resolve, and send back a solution (whole or partial) to the client.
 
 Initially, we will communicate using JSON, because it has the virtue of being human-readable, which is an enormous boon for debugging.
 
@@ -41,17 +42,17 @@ In this section, we describe possible schemas for the interface between actors.
 
 Possible message types:
 
-- Request unique ID: solvers and clients need to define regions (superpixels or agglomerations of superpixels). To effectively communicate about these higher-order structures (e.g. nodes in an agglomeration tree), these need to be unused by other solvers/clients. One way to ensure this is by having the reference provide them. These could be single or batched. (Indeed, it could be like a RAM model, where solvers/clients request part of the address space, similar to malloc, and can choose to release it e.g. if an experiment finishes.)
-- Another option is for superpixels to be sequential but higher-order regions to be hashes of their included superpixels. One downside to this is that sequential higher-order regions are useful for some implementations, including Gala. (But this could be fixed by a simple mapping internal to the solver.)
+- Request unique ID: solvers and clients need to define new regions that are not in the initial segmentation (e.g. the region resulting from merging several other regions). To effectively communicate about these higher-order structures (e.g. nodes in an agglomeration tree), these need to be unused by other solvers/clients. One way to ensure this is by having the reference provide them. These could be single or batched. (Indeed, it could be like a RAM model, where solvers/clients request part of the address space, similar to malloc, and can choose to release it e.g. if an experiment finishes.)
+- Another option is for regions to be sequential but higher-order regions to be hashes of their included regions. One downside to this is that sequential higher-order regions are useful for some implementations, including Gala. (But this could be fixed by a simple mapping internal to the solver.)
 
 ## clients -> solvers, hypothesis generators
 
 Possible message types:
 
 - join regions (2 or more)
-- separate superpixels (1 pair)
-- separate superpixels (batch) (see figure; this might instead be encoded client-side as many 1 pair messages)
-- *split* a superpixel. This alters the reference and we might leave this to later iterations of the schema.
+- separate regions (1 pair)
+- separate regions (batch) (see figure; this might instead be encoded client-side as many 1 pair messages)
+- *split* a region from the initial segmentation. This alters the reference and we might leave this to later iterations of the schema.
 
 ![superpixel-drag](https://github.com/saalfeldlab/bigcat/wiki/superpixel-drag.png)
 
@@ -64,7 +65,7 @@ Schema proposal:
 }
 ```
 
-- exclude; note: only integer pairs are allowed.
+- separate; note: only integer pairs are allowed.
 ```json
 {"type": "separate",
  "data": {"regions": [3, 4]}
