@@ -72,6 +72,16 @@ Schema proposal:
 }
 ```
 
+- request data, when the client wants to display the latest segmentation:
+```json
+{"type": "request",
+ "data": {
+     "what": "region-lut",
+     "timeout": 3.0
+ }
+}
+```
+
 Optionally, both of the above could include a `'reference': <hash>` element to specify the reference volume being used.
 
 ## solvers -> clients
