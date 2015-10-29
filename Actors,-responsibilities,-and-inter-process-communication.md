@@ -99,7 +99,8 @@ Proposed message schema:
 {"type": "pair-prediction",
  "data": {
      "segments": [5, 6],
-     "pr_merge": 0.25
+     "score": 0.25,
+     "score-type": "p_merge"
  }
 }
 ```
