@@ -12,19 +12,6 @@ The CRAG store stores `candidate_assignments`, `segmentation_assignments`, `edge
 
 Actions are either graph operations or sets of graph operations (transactions).
 
-- generate a range of unused ids
-```json
-{"type": "create_ids",
- "data": {"number": 100}
-}
-```
-- answer to ids request
-```json
-{"type": "ids",
- "data": {"ids": [0,1,...99]}
-}
-```
-
 - create new segments, use ids previously requested
 ```json
 {"type": "add_segments",
