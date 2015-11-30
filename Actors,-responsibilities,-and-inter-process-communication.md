@@ -12,6 +12,7 @@ There are at least four kinds of actors in this problem:
 - **Solvers**: Using the reference volume and feature computations, they can *learn* a model given region groupings (regions known to belong together) and separations (regions known to be separate), and *predict* new *solutions*, which are segmentations and associated confidences.
 - **Clients**: These visualize the reference and solutions, and allow operations that create new groupings and separations.
 - **Hypothesis generators**: These are a bit like *stochastic solvers*. They generate candidate segmentations. (Do these have confidences associated with them?)
+- **[[CRAG store]]**: graph storage for segmentations, candidates, and edges
 
 ## Questions:
 
