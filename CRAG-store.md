@@ -10,6 +10,8 @@ The CRAG store stores `candidate_assignments`, `segmentation_assignments`, `edge
 
 ##Protocol
 
+###Graph editing
+
 Actions are either graph operations or sets of graph operations (transactions).
 
 - create new segments, use ids previously requested
@@ -100,5 +102,74 @@ Actions are either graph operations or sets of graph operations (transactions).
 ```json
 {"type": "remove_all_edges",
  "data": {"segments": [0, 1, 2, 3]}
+}
+```
+
+- transaction
+```json
+{"type": "transaction",
+ "data": {"operations": [<operations>]}
+}
+```
+
+###Queries
+
+- get all segmentation assignments for a set of fragments
+```json
+{"type": "get_segmentation_assignments",
+ "data": {"segments": [0, 1, 2, 3]}
+}
+```
+```json
+{"type": "segmentation_assignments",
+ "data": {"segmentsA": [3, 1, 2, 0], "segmentsB": [4, 4, 4, 5]}
+}
+```
+
+- get the parent candidates for a set of segments
+```json
+{"type": "get_candidate_assignment_parents",
+ "data": {"segments": [0, 1, 2, 3]}
+}
+```
+```json
+{"type": "candidate_assignment_parents",
+ "data": {"segmentsA": [3, 1, 2, 3, 0], "segmentsB": [4, 4, 4, 5, 5]}
+}
+```
+
+- get the DAG of all candidate ancestors of the given segments
+```json
+{"type": "get_candidate_assignment_ancestors",
+ "data": {"segments": [0, 1, 2, 3]}
+}
+```
+```json
+{"type": "candidate_assignment_ancestors",
+ "data": {"segmentsA": [3, 1, 2, 3, 0, 4, 5, 5], "segmentsB": [4, 4, 4, 5, 5, 6, 7, 8]}
+}
+```
+
+- get all child candidate assignments for a set of segments
+```json
+{"type": "get_candidate_assignment_children",
+ "data": {"segments": [4, 5]}
+}
+```
+```json
+{"type": "candidate_assignment_children",
+ "data": {"segmentsA": [3, 1, 2, 3, 0], "segmentsB": [4, 4, 4, 5, 5]}
+}
+```
+
+- get the DAG of all candidate descendents of the given segments
+```json
+{"type": "get_candidate_assignment_descendents",
+ "data": {"segments": [7, 8]}
+}
+```
+```json
+{"type": "candidate_assignment_descendents",
+ "data": {"segmentsA": [3, 1, 2, 3, 0, 4, 5, 5], "segmentsB": [4, 4, 4, 5, 5, 6, 7, 8]}
 }
 ```
