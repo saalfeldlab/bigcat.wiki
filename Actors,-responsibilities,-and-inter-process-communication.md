@@ -8,12 +8,20 @@ If performance becomes an issue, JSON can be replaced quite simply by Protobuf.
 
 There are at least four kinds of actors in this problem:
 
-- **Reference volume**: This consists of the grayscale images, the initial segmentation (*fragments*), and optionally the pixel-wise boundary probability map. It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.
-- **Solvers**: Using the reference volume and feature computations, they can *learn* a model given region groupings (regions known to belong together) and separations (regions known to be separate), and *predict* new *solutions*, which are segmentations and associated confidences.
-- **Clients**: These visualize the reference and solutions, and allow operations that create new groupings and separations.
-- **Hypothesis generators**: These are a bit like *stochastic solvers*. They generate candidate segmentations. (Do these have confidences associated with them?)
-- **[[CRAG store]]**: Graph storage for segmentations, candidates, and edges.
-- **[[ID service]]**: Generates ranges of unique identifiers.
+<dl>
+<dt>Reference volume</dt>
+<dd>This consists of the grayscale images, the initial segmentation (*fragments*), and optionally the pixel-wise boundary probability map. It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.</dd>
+<dt>Solvers</dt>
+<dd>Using the reference volume and feature computations, they can *learn* a model given region groupings (regions known to belong together) and separations (regions known to be separate), and *predict* new *solutions*, which are segmentations and associated confidences.</dd>
+<dt>Clients</dt>
+<dd>These visualize the reference and solutions, and allow operations that create new groupings and separations.</dd>
+<dt>Hypothesis generators</dt>
+<dd>These are a bit like *stochastic solvers*. They generate candidate segmentations. (Do these have confidences associated with them?)</dd>
+<dt>[[CRAG store]]</dt>
+<dd>Graph storage for segmentations, candidates, and edges.</dd>
+<dt>[[ID service]]</dt>
+<dd>Generates ranges of unique identifiers.</dd>
+</dl>
 
 ## Questions:
 
