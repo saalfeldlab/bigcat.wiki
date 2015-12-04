@@ -12,7 +12,7 @@ There are at least four kinds of actors in this problem:
 <dt>Reference volume</dt>
 <dd>This consists of the grayscale images, the initial segmentation (*fragments*), and optionally the pixel-wise boundary probability map. It's important that all other actors agree on the reference volume, because communication can then be limited to references to this volume.</dd>
 <dt>Solvers</dt>
-<dd>Using the reference volume and feature computations, they can *learn* a model given region groupings (regions known to belong together) and separations (regions known to be separate), and *predict* new *solutions*, which are segmentations and associated confidences.</dd>
+<dd>Using the reference volume and feature computations, they can *learn* a model given candidate segments (fragments known to belong together) and separations (fragments known to be separate), and *predict* new *solutions*, which are segmentations and associated confidences.</dd>
 <dt>Clients</dt>
 <dd>These visualize the reference and solutions, and allow operations that create new groupings and separations.</dd>
 <dt>Hypothesis generators</dt>
@@ -36,8 +36,8 @@ There are many data types required to segment a volume. Different actors will ne
 - pixel-level boundary predictions.
 - initial segmentation (made up of a partition of the image space into *fragments*)
 - region adjacency graph(s) (with or without confidences) (with or without features)
-- look-up tables (LUTs) (maps from superpixels to regions and vice versa)
-- region hierarchies (with or without confidences/branch heights)
+- look-up tables (LUTs) (maps from fragments to segments and vice versa)
+- segment candidate hierarchies (with or without confidences/branch heights)
 - paths
 
 # Messaging protocols
@@ -52,17 +52,18 @@ In this section, we describe possible schemas for the interface between actors.
 
 Possible message types:
 
-- Request unique ID: solvers and clients need to define new regions that are not in the initial segmentation (e.g. the region resulting from merging several other regions). To effectively communicate about these higher-order structures (e.g. nodes in an agglomeration tree), these need to be unused by other solvers/clients. One way to ensure this is by having the reference provide them. These could be single or batched. (Indeed, it could be like a RAM model, where solvers/clients request part of the address space, similar to malloc, and can choose to release it e.g. if an experiment finishes.)
-- Another option is for regions to be sequential but higher-order regions to be hashes of their included regions. One downside to this is that sequential higher-order regions are useful for some implementations, including Gala. (But this could be fixed by a simple mapping internal to the solver.)
+- Request unique ID: solvers and clients need to define new fragments that are not in the initial segmentation (e.g. the segment resulting from merging several other segments).  To effectively communicate about these higher-order structures (e.g. nodes in an agglomeration tree), these need to be unused by other solvers/clients. One way to ensure this is by having the reference provide them. These could be single or batched. (Indeed, it could be like a RAM model, where solvers/clients request part of the address space, similar to malloc, and can choose to release it e.g. if an experiment finishes.)
+- Another option is for fragments to be sequential but higher-order segments to be hashes of their included fragments. One downside to this is that sequential higher-order segments are useful for some implementations, including Gala. (But this could be fixed by a simple mapping internal to the solver.)
 
 ## clients -> solvers, hypothesis generators
 
 Possible message types:
 
-- join regions (2 or more)
-- separate regions (1 pair)
-- separate regions (batch) (see figure; this might instead be encoded client-side as many 1 pair messages)
-- *split* a region from the initial segmentation. This alters the reference and we might leave this to later iterations of the schema.
+- join fragments (2 or more)
+- isolate fragment (removes the fragment form any segment candidate that includes it)
+- separate fragments (1 pair)
+- separate fragments (batch) (see figure; this might instead be encoded client-side as many 1 pair messages)
+- *split* a fragment from the initial segmentation. This alters the reference and we might leave this to later iterations of the schema.
 
 ![superpixel-drag](https://github.com/saalfeldlab/bigcat/wiki/superpixel-drag.png)
 
@@ -82,6 +83,14 @@ Schema proposal:
 }
 ```
 
+- isolate
+```json
+{"type": "isolate",
+ "data": {"fragment": 3}
+}
+```
+
+
 - request data, when the client wants to display the latest segmentation:
 ```json
 {"type": "request",
@@ -98,9 +107,9 @@ Optionally, both of the above could include a `'reference': <hash>` element to s
 
 Possible message types:
 
-- suggested merges (superpixel pair + confidence)
-- suggested segmentation (superpixel -> region LUT)
-- region hierarchy (e.g. list of `(parent, height, child, child)` tuples)
+- suggested merges (fragment pair + confidence)
+- suggested segmentation (fragments -> segment LUT)
+- segment candidate hierarchy (e.g. list of `(parent, height, child, child)` tuples)
 
 Proposed message schema:
 
