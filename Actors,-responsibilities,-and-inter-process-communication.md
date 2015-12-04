@@ -71,14 +71,14 @@ Schema proposal:
 - merge
 ```json
 {"type": "merge",
- "data": {"segments": [1, 2, 3]}
+ "data": {"fragments": [1, 2, 3]}
 }
 ```
 
 - separate; note: only integer pairs are allowed.
 ```json
 {"type": "separate",
- "data": {"segments": [3, 4]}
+ "data": {"fragments": [3, 4]}
 }
 ```
 
