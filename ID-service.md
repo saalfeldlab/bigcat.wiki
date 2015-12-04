@@ -2,6 +2,12 @@ Generates ranges of unique identifiers.
 
 ##Protocol
 
+
+- forget all used ids
+```json
+{"type": "reset"
+}
+```
 - inform about already used ids
 ```json
 {"type": "set_used",
