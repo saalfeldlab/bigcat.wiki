@@ -1,4 +1,5 @@
 ![BigCat HDF5 v0.1](https://raw.githubusercontent.com/wiki/saalfeldlab/bigcat/bigcat_hdf_example_v0.1.hdf.jpg)
+(in contrast to screenshot, let's use the proper plural of axis: "axes")
 
 Generated using the following example python script:
 
