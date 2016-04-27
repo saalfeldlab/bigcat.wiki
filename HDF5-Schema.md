@@ -32,7 +32,7 @@ h5file.create_group("/volumes")
 
 h5file.create_dataset("/volumes/raw", data=raw)
 h5file["/volumes/raw"].attrs["resolution"] = (4.0, 4.0, 40.0)
-h5file["/volumes/raw"].attrs["axises"] = (0, 1, 2)
+h5file["/volumes/raw"].attrs["axes"] = (0, 1, 2)
 h5file["/volumes/raw"].attrs["comment"] = "v7"
 
 # label data
@@ -41,12 +41,12 @@ h5file.create_group("/volumes/labels/")
 
 h5file.create_dataset("/volumes/labels/neuron_ids", data=neuron_ids, compression="gzip")
 h5file["/volumes/labels/neuron_ids"].attrs["resolution"] = (4.0, 4.0, 40.0)
-h5file["/volumes/labels/neuron_ids"].attrs["axises"] = (0, 1, 2)
+h5file["/volumes/labels/neuron_ids"].attrs["axes"] = (0, 1, 2)
 h5file["/volumes/labels/neuron_ids"].attrs["comment"] = "E046_DBock201602_rev20160328_seed0002.000700"
 
 h5file.create_dataset("/volumes/labels/clefts", data=neuron_ids, compression="gzip")
 h5file["/volumes/labels/clefts"].attrs["resolution"] = (4.0, 4.0, 40.0)
-h5file["/volumes/labels/clefts"].attrs["axises"] = (0, 1, 2)
+h5file["/volumes/labels/clefts"].attrs["axes"] = (0, 1, 2)
 h5file["/volumes/labels/clefts"].attrs["comment"] = "julia_20160422"
 
 # general annotation data
