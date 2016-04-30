@@ -68,3 +68,11 @@ h5file.create_dataset("/annotations/comments/comments", data=comments.values(), 
 h5file.create_group("/annotations/presynaptic_site")
 h5file.create_dataset("/annotations/presynaptic_site/partners", data=pre_post_partners, dtype=np.uint64)
 ```
+
+## Versions
+
+### 0.2
+Like 0.1, but **all** coordinates are given as (z,y,x) and volumes are stored in row-major format (i.e., z is the fastest running index). In particular, the dimensions of each volume are (depth, height, width). To be consistent with this order, all locations and resolutions are given as (z,y,x).
+ 
+### 0.1
+As shown above. Datasets are stored in column-major format. Resolutions are given as (x,y,z). Only locations are stored as (z,y,x), because... oh, look! A three-headed monkey!
