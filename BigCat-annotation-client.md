@@ -1,6 +1,13 @@
-##Keys
+##Navigation Mode
+
+Default mode when starting the client.  
+
+###Keys
 
 <dl>
+  <dt>F1</dt>
+  <dd>bring up the BigDataViewer help window</dd>
+ 
   <dt>C</dt>
   <dd>increase color stream seed (change colors)</dd>
 
@@ -31,7 +38,7 @@
 
 </dl>
 
-##Mouse
+####Mouse
 
 <dl>
   <dt>click button 1 (left)</dt>
@@ -52,5 +59,20 @@
   <dt>click M button 1 (left)</dt>
   <dd>fill flattened segment (assigned fragments and painted labels)</dd>
 
+  <dt>click shift M button 1 (left)</dt>
+  <dd>2D fill flattened segment (assigned fragments and painted labels) in the currently visible 2D slice</dd>
 
+  <dt>drag SPACE button 1 (left)</dt>
+  <dd>fill a circle region in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
+
+  <dt>drag SPACE button 3 (right)</dt>
+  <dd>erase previously painted labels, getting back to 'background' labels in a circle region in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
 </dl>
+
+##Intersection Fill Mode
+
+Enables to draw a 2D shape and fill the 3D intersection of this shape and the current label map.  This is useful for splitting falsely merged regions.
+
+##Keys
+
+##Mouse
