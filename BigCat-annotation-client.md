@@ -33,7 +33,7 @@ Default mode when starting the client.
   <dd>save flattened labels (assigned fragments and painted fragments mapped into voxels)</dd>
 
   <dt>shift T</dt>
-  <dd>switch to split fill mode, leave with <b>escape</b> or by <b>click shift button 1</b> to fill the intersection of painted cylinder and flattened labels</dd>
+  <dd>switch to intersection fill mode, leave with <b>escape</b> or by <b>click shift button 1</b> to fill the intersection of painted cylinder and flattened labels</dd>
 
 
 </dl>
