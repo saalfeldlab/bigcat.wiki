@@ -62,11 +62,17 @@ Default mode when starting the client.
   <dt>click shift M button 1 (left)</dt>
   <dd>2D fill flattened segment (assigned fragments and painted labels) in the currently visible 2D slice</dd>
 
-  <dt>drag SPACE button 1 (left)</dt>
+  <dt>click SPACE button 1 (left)</dt>
   <dd>fill a circle region in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
 
+  <dt>click SPACE button 3 (right)</dt>
+  <dd>erase previously painted labels, getting back to 'background' labels, in a circle region in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
+
+  <dt>drag SPACE button 1 (left)</dt>
+  <dd>fill a circle region stroke in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
+
   <dt>drag SPACE button 3 (right)</dt>
-  <dd>erase previously painted labels, getting back to 'background' labels in a circle region in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
+  <dd>erase previously painted labels, getting back to 'background' labels, in a circle region stroke in the xy-plane (ad-hoc hack for non-isotropic TEM data, can be a sphere or may change to curcle in the currently visible 2D slice)</dd>
 </dl>
 
 ##Intersection Fill Mode
