@@ -80,5 +80,16 @@ Default mode when starting the client.
 Enables to draw a 2D shape and fill the 3D intersection of this shape and the current label map.  This is useful for splitting falsely merged regions.
 
 ##Keys
+<dl>
+  <dt>ESCC</dt>
+  <dd>leave intersection fill mode back to navigation mode</dd>
+
+</dl>
 
 ##Mouse
+
+<dl>
+  <dt>click shift button 1 (left)</dt>
+  <dd>fill intersection of a projection of the painted 2D region and the flattened segment (assigned fragments and painted labels), then leave intersection fill mode back to navigation mode</dd>
+
+</dl>
