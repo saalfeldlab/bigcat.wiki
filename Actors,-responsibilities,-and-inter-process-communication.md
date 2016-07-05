@@ -76,20 +76,13 @@ Schema proposal:
 }
 ```
 
-- separate; note: only integer pairs are allowed.
+- separate; remove a fragment from its neighbors. This can be specified in the "from" list, or, an empty list can be transmitted, in which case that fragment is separated from *all* its neighbors in the fragment adjacency graph. This is obviously not the end goal, but can be fixed with history overriding.
 ```json
 {"type": "separate",
- "data": {"fragments": [3, 4]}
+ "data": {"fragment": 3,
+          "from": [4]}
 }
 ```
-
-- isolate
-```json
-{"type": "isolate",
- "data": {"fragment": 3}
-}
-```
-
 
 - request data, when the client wants to display the latest segmentation:
 ```json
@@ -119,7 +112,7 @@ Proposed message schema:
  "data": {
      "segments": [5, 6],
      "score": 0.25,
-     "score-type": "p_merge"
+     "score_type": "p_merge"
  }
 }
 ```
