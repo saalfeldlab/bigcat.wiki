@@ -156,3 +156,7 @@ Proposed message schema:
 
 - Do we want to use `Pr(merge)` or `Pr(boundary)` as our confidence values? I've always used `Pr(boundary)` but could be persuaded to switch. `Pr(boundary)` has the advantage that shortest path approaches can use the values directly, whereas `Pr(merge)` values would need to be transformed.
 - Can the proposed messages encode everything that we want to express?
+
+## Ideas
+
+- With each new solution that the solver wants to send to the client, there is most likely a list of new constraints waiting to be considered in the next solving cycle.  The solver could now quickly test which of those constraints are in disagreement with the current solution and pass that along with the solution.  This may potentially provide useful feedback to users about how much they can expect to change with the next solution and where to focus proofreading. 
