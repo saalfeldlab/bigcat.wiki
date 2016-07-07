@@ -59,11 +59,11 @@ Possible message types:
 
 Possible message types:
 
-- join fragments (2 or more)
-- isolate fragment (removes the fragment form any segment candidate that includes it)
-- separate fragments (1 pair)
-- separate fragments (batch) (see figure; this might instead be encoded client-side as many 1 pair messages)
-- *split* a fragment from the initial segmentation. This alters the reference and we might leave this to later iterations of the schema.
+- merge fragments (2 or more)
+- separate two fragments
+- separate a fragment from a list of other fragments
+- isolate a fragment (separates the fragment form any segment candidate that includes it, in other words, separates the fragment from all adjacent fragments).  An isolated fragment will wither stand alone forever or will be merged to either of its neighbors by overriding subsequent merges. 
+- *split* a fragment from the initial segmentation.  This means creating one or more new fragments and removing one or more reference fragments.  This alters the reference and we might leave this to later iterations of the schema.
 
 ![superpixel-drag](https://github.com/saalfeldlab/bigcat/wiki/superpixel-drag.png)
 
@@ -76,11 +76,19 @@ Schema proposal:
 }
 ```
 
-- separate; remove a fragment from its neighbors. This can be specified in the "from" list, or, an empty list can be transmitted, in which case that fragment is separated from *all* its neighbors in the fragment adjacency graph. This is obviously not the end goal, but can be fixed with history overriding.
+- separate; remove a fragment from a subset of its neighbors. This can be specified in the "from" list, or, an empty list can be transmitted, in which case that fragment is separated from *all* its neighbors in the fragment adjacency graph. This is obviously not the end goal, but can be fixed with history overriding.
 ```json
 {"type": "separate",
  "data": {"fragment": 3,
           "from": [4]}
+}
+```
+
+- merge and separate; merge a list of fragments and separate all fragments in this list from another list of fragments.  In the client, this can be used to 'confirm' that the currently visible merge of a set of fragments is correct and complete in the field of view.
+```json
+{"type": "merge-and-separate",
+ "data": {"fragments": [3, 4],
+          "from": [5, 6, 7]}
 }
 ```
 
