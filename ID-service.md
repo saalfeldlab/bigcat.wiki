@@ -6,8 +6,10 @@ We use a simple [Python implementation](https://github.com/saalfeldlab/id-servic
 
 - request a range of n ids (e.g. 100)
 ```json
-{"count" = 100
-}```
+{"count" : 100
+}
+```
+
 - answer to ids request specifies the range by `[begin, end]`
 ```json
 {"begin": 245,
