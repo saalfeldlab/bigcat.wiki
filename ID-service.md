@@ -1,37 +1,17 @@
 Generates ranges of unique identifiers.
 
+We use a simple [Python implementation](https://github.com/saalfeldlab/id-service).
+
 ##Protocol
 
-
-- forget all used ids
+- request a range of n ids (e.g. 100)
 ```json
-{"type": "reset"
-}
-```
-- inform about already used ids
+{"count" = 100
+}```
+- answer to ids request specifies the range by `[begin, end]`
 ```json
-{"type": "set_used",
- "data": {"ids": [0, 1, 2, 3]}
-}
-```
-
-- mark a whole range of ids as used (end being exclusive)
-```json
-{"type": "set_used_range",
- "data": {"begin": 0, "end": 3}
-}
-```
-
-- generate a range of unused ids
-```json
-{"type": "create_ids",
- "data": {"number": 100}
-}
-```
-- answer to ids request
-```json
-{"type": "ids",
- "data": {"ids": [0,1,...99]}
+{"begin": 245,
+ "end": 345
 }
 ```
 
