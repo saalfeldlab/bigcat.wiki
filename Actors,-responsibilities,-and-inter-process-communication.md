@@ -64,6 +64,7 @@ Possible message types:
 - separate a fragment from a list of other fragments
 - isolate a fragment (separates the fragment form any segment candidate that includes it, in other words, separates the fragment from all adjacent fragments).  An isolated fragment will wither stand alone forever or will be merged to either of its neighbors by overriding subsequent merges. 
 - *split* a fragment from the initial segmentation.  This means creating one or more new fragments and removing one or more reference fragments.  This alters the reference and we might leave this to later iterations of the schema.
+- paint a fragment. This actually edits the reference volume.
 
 ![superpixel-drag](https://github.com/saalfeldlab/bigcat/wiki/superpixel-drag.png)
 
@@ -89,6 +90,14 @@ Schema proposal:
 {"type": "merge-and-separate",
  "data": {"fragments": [3, 4],
           "from": [5, 6, 7]}
+}
+```
+
+- paint a fragment, to update the reference volume. This uses linearized, C-order coordinates into the reference volume.
+```json
+{"type": "paint",
+ "data": {"label": 99,
+          "indices": [4, 5, 6, 93, 94, 95, 183]}
 }
 ```
 
