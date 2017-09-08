@@ -28,6 +28,8 @@ There are at least four kinds of actors in this problem:
 - The reference volume could be versioned. Should clients and solvers specify the reference once, or in each message? How do we ensure that they are talking about the same thing?
   - For communication with the solver server it would probably make most sense to send the version with each mesasage. When sending messages for training classifiers for edge labels in the region adjacency graph, the provided labels can be assigned to the appropriate version. During training, all training examples are used by traversing the (linear) version history and adding training examples with features derived from the features of the respective version.
 - How do we ensure that we can transfer all prior information from solvers/clients to new versions of the reference volume?
+- What events trigger a new version?
+  - I (@hanslovsky) am currently in favor of a sequential version history (no branching) where the latest change overwrites any previous changes in case of conflict. Only events that change the underlying initial supervoxel segmentation should trigger new versions. Currently, the only such event would be painting into the supervoxel layer.
 
 # Data types
 
