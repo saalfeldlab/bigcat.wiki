@@ -30,6 +30,7 @@ There are at least four kinds of actors in this problem:
 - How do we ensure that we can transfer all prior information from solvers/clients to new versions of the reference volume?
 - What events trigger a new version?
   - I (@hanslovsky) am currently in favor of a sequential version history (no branching) where the latest change overwrites any previous changes in case of conflict. Only events that change the underlying initial supervoxel segmentation should trigger new versions. Currently, the only such event would be painting into the supervoxel layer.
+- Should merge and detach messages indicate whether they are meant as a suggestion/training example or hard constraint?
 
 # Data types
 
