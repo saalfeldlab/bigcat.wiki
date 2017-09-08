@@ -26,6 +26,7 @@ There are at least four kinds of actors in this problem:
 ## Questions:
 
 - The reference volume could be versioned. Should clients and solvers specify the reference once, or in each message? How do we ensure that they are talking about the same thing?
+  - For communication with the solver server it would probably make most sense to send the version with each mesasage. When sending messages for training classifiers for edge labels in the region adjacency graph, the provided labels can be assigned to the appropriate version. During training, all training examples are used by traversing the (linear) version history and adding training examples with features derived from the features of the respective version.
 - How do we ensure that we can transfer all prior information from solvers/clients to new versions of the reference volume?
 
 # Data types
